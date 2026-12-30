@@ -70,6 +70,10 @@
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <span class="nav-label">今日故事</span>
           </button>
+          <button class="nav-item" data-tab="whiteboard" type="button">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18v4H3z"/><path d="M17 3l4 4-9 9H8v-4l9-9z"/></svg>
+            <span class="nav-label">白板</span>
+          </button>
           <button class="nav-item" data-tab="skills" type="button">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.085.706 1.698v.014c0 .613-.236 1.228-.706 1.698l-1.611 1.611a.984.984 0 0 1-.837.289c-.322-.049-.648.059-.878.289l-1.568 1.568c-.47.47-1.228.47-1.698 0l-1.568-1.568a1.001 1.001 0 0 0-.878-.289c-.322.049-.648-.059-.878-.289l-1.568-1.568c-.47-.47-.47-1.229 0-1.698l1.568-1.568c.23-.23.338-.556.289-.878c-.049-.322.059-.648.289-.878l1.611-1.611c.47-.47 1.228-.47 1.698 0l1.568 1.568c.23.23.556.338.878.289z"/></svg>
             <span class="nav-label">Skill Registry</span>
@@ -327,6 +331,67 @@
           </div>
         </section>
 
+        <!-- ===== 白板 ===== -->
+        <section id="tab-whiteboard" class="tab-panel whiteboard-panel" aria-labelledby="view-title">
+          <div class="whiteboard-stage">
+            <canvas id="whiteboard-canvas" class="whiteboard-canvas"></canvas>
+            <div id="whiteboard-overlay" class="whiteboard-overlay"></div>
+
+            <div class="whiteboard-toolbar" role="toolbar" aria-label="白板工具">
+              <button class="whiteboard-tool is-active" data-wb-tool="select" title="选择 (V)" aria-label="选择" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.55 7.55-2.51L3 3z"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="rectangle" title="矩形 (R)" aria-label="矩形" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="ellipse" title="椭圆 (E)" aria-label="椭圆" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="diamond" title="菱形 (D)" aria-label="菱形" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 10-10 10L2 12z"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="line" title="直线 (L)" aria-label="直线" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="arrow" title="箭头 (A)" aria-label="箭头" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M14 5l7 7-7 7"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="pencil" title="铅笔 (P)" aria-label="铅笔" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-9 9H8v-4l9-9z"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="text" title="文本 (T)" aria-label="文本" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14m-4 0h8"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="note" title="便签 (N)" aria-label="便签" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </button>
+              <button class="whiteboard-tool" data-wb-tool="eraser" title="橡皮擦 (Shift+E)" aria-label="橡皮擦" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7l-5-5L14 3l6 6-6 6"/></svg>
+              </button>
+              <div class="whiteboard-toolbar-divider"></div>
+              <button class="whiteboard-tool whiteboard-color-dot is-active" data-wb-color="ink" title="墨色" aria-label="墨色" type="button"></button>
+              <button class="whiteboard-tool whiteboard-color-dot" data-wb-color="accent" title="陶土" aria-label="陶土" type="button"></button>
+              <button class="whiteboard-tool whiteboard-color-dot" data-wb-color="sage" title="鼠尾草" aria-label="鼠尾草" type="button"></button>
+              <button class="whiteboard-tool whiteboard-color-dot" data-wb-color="muted" title="淡墨" aria-label="淡墨" type="button"></button>
+            </div>
+
+            <div class="whiteboard-zoom" role="group" aria-label="缩放控制">
+              <button id="wb-zoom-out" title="缩小 (-)" type="button">−</button>
+              <span id="wb-zoom-level">100%</span>
+              <button id="wb-zoom-in" title="放大 (+)" type="button">+</button>
+              <button id="wb-zoom-fit" title="适配画布" type="button">⟲</button>
+            </div>
+
+            <div class="whiteboard-actions">
+              <button id="wb-clear" class="whiteboard-action-btn" type="button">清空画布</button>
+            </div>
+
+            <div class="whiteboard-help">
+              <span>Space + 拖动 平移 · 滚轮缩放 · V选择 R矩形 E椭圆 D菱形 L线 A箭头 P铅笔 T文字 N便签</span>
+            </div>
+          </div>
+        </section>
+
         <!-- ===== Skill ===== -->
         <section id="tab-skills" class="tab-panel" aria-labelledby="view-title">
           <section class="card">
@@ -508,5 +573,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="/static/app.js"></script>
+    <script src="/static/whiteboard.js"></script>
   </body>
 </html>

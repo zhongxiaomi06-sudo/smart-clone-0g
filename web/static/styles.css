@@ -1999,13 +1999,268 @@ table.table tbody tr:last-child td {
   .cursor-dot { display: none; }
 }
 
-/* ===== 焦点 ===== */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* ============================================================
+   白板 · 无限画布
+   ============================================================ */
+.whiteboard-panel {
+  padding: 0;
+  display: none;
+  flex: 1;
+  min-height: 0;
+  position: relative;
 }
 
-.btn:focus-visible,
-.nav-item:focus-visible {
-  outline: none;
+.whiteboard-panel.is-active {
+  display: flex;
+  flex-direction: column;
 }
+
+.whiteboard-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.whiteboard-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  touch-action: none;
+  cursor: default;
+}
+
+.whiteboard-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+.whiteboard-overlay > * {
+  pointer-events: auto;
+}
+
+/* 悬浮工具栏 */
+.whiteboard-toolbar {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.whiteboard-tool {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text-2);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.whiteboard-tool svg {
+  width: 18px;
+  height: 18px;
+}
+
+.whiteboard-tool:hover {
+  background: var(--card-2);
+  color: var(--ink);
+}
+
+.whiteboard-tool.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.whiteboard-toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+  margin: 0 4px;
+  flex-shrink: 0;
+}
+
+/* 颜色点 */
+.whiteboard-color-dot {
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.whiteboard-color-dot[data-wb-color="ink"] { background: var(--ink); }
+.whiteboard-color-dot[data-wb-color="accent"] { background: var(--accent); }
+.whiteboard-color-dot[data-wb-color="sage"] { background: var(--sage); }
+.whiteboard-color-dot[data-wb-color="muted"] { background: var(--muted); }
+
+.whiteboard-color-dot.is-active {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+}
+
+/* 缩放控制 */
+.whiteboard-zoom {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.whiteboard-zoom button {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text-2);
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.whiteboard-zoom button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.whiteboard-zoom span {
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 操作按钮 */
+.whiteboard-actions {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  z-index: 10;
+}
+
+.whiteboard-action-btn {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  color: var(--text-2);
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.whiteboard-action-btn:hover {
+  background: var(--rose-soft);
+  color: var(--rose);
+  border-color: var(--rose);
+}
+
+/* 帮助提示 */
+.whiteboard-help {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 6px 14px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 便签 */
+.whiteboard-note {
+  position: absolute;
+  padding: 12px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-sm);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow: auto;
+  outline: none;
+  word-break: break-word;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.whiteboard-note:focus,
+.whiteboard-note:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* 文本编辑框 */
+.whiteboard-text-edit {
+  position: absolute;
+  background: transparent;
+  border: none;
+  resize: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--f-sans);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+.whiteboard-text-edit:focus {
+  border-bottom: 1.5px dashed var(--accent);
+}
+
+/* 响应式：移动端简化白板 */
+@media (max-width: 900px) {
+  .whiteboard-help { display: none; }
+  .whiteboard-toolbar { top: 12px; padding: 4px; gap: 2px; }
+  .whiteboard-tool { width: 32px; height: 32px; }
+  .whiteboard-tool svg { width: 16px; height: 16px; }
+  .whiteboard-toolbar-divider { margin: 0 2px; }
+}
+
+@media (max-width: 600px) {
+  .whiteboard-zoom { bottom: 12px; left: 12px; }
+  .whiteboard-actions { bottom: 12px; right: 12px; }
+  .whiteboard-action-btn { padding: 6px 10px; font-size: 11px; }
+}
+
