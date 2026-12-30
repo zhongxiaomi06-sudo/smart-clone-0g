@@ -18,11 +18,12 @@ const titles = {
   recordings: { title: "录音采集", sub: "原始音频仅本地 · 自动转写与提炼", index: "之贰" },
   memories: { title: "记忆仓库", sub: "脱敏结构化卡片 · 按时间倒序", index: "之叁" },
   story: { title: "今日故事", sub: "真实锚点 + 文学虚构 · 基于今日记忆", index: "之肆" },
-  skills: { title: "Skill Registry", sub: "场景能力配置接入 · 不写进核心代码", index: "之伍" },
-  tools: { title: "MCP 工具", sub: "默认关闭 · 需权限与审计策略", index: "之陆" },
-  trust: { title: "授权与凭证", sub: "Token 授权 · 本地哈希凭证", index: "之柒" },
-  settings: { title: "设置", sub: "隐私策略 · 模型配置 · 数据管理", index: "之捌" },
-  audit: { title: "审计日志", sub: "记忆 · Skill · 工具 · 权限 · 凭证", index: "之玖" },
+  whiteboard: { title: "白板", sub: "无限画布 · 手绘思考", index: "之伍" },
+  skills: { title: "Skill Registry", sub: "场景能力配置接入 · 不写进核心代码", index: "之陆" },
+  tools: { title: "MCP 工具", sub: "默认关闭 · 需权限与审计策略", index: "之柒" },
+  trust: { title: "授权与凭证", sub: "Token 授权 · 本地哈希凭证", index: "之捌" },
+  settings: { title: "设置", sub: "隐私策略 · 模型配置 · 数据管理", index: "之玖" },
+  audit: { title: "审计日志", sub: "记忆 · Skill · 工具 · 权限 · 凭证", index: "之拾" },
 };
 
 /* ===== GSAP 动效模块 ===== */
@@ -155,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
   CmdK.init();
   DebugPanel.init();
   Heatmap.init();
+  if (typeof Whiteboard !== "undefined") Whiteboard.init();
   refreshAll();
 });
 
@@ -191,6 +193,8 @@ function activateTab(tab) {
   const targetPanel = document.querySelector(`#tab-${tab}`);
   if (!button || !targetPanel || currentPanel === targetPanel) return;
 
+  const previousTab = currentPanel?.id?.replace("tab-", "");
+
   document.querySelectorAll(".nav-item").forEach((item) => {
     item.classList.toggle("is-active", item === button);
   });
@@ -203,6 +207,12 @@ function activateTab(tab) {
   SoundFX.play("swish"); /* 页面转化 · 翻纸声 */
   gsapAnim.navActivate(button);
   gsapAnim.panelTransition(currentPanel, targetPanel);
+
+  /* 白板生命周期 */
+  if (previousTab === "whiteboard" && typeof Whiteboard !== "undefined") Whiteboard.onLeave();
+  if (tab === "whiteboard" && typeof Whiteboard !== "undefined") {
+    setTimeout(() => Whiteboard.onEnter(), 60);
+  }
 
   if (tab === "audit") loadAudit();
   if (tab === "recordings") loadRecordings();
